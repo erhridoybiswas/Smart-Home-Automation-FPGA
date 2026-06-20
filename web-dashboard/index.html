@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Home FPGA Controller - Live Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h1>🏠 SmartHome FPGA</h1>
+                <span class="subtitle">Controller Emulator</span>
+            </div>
+
+            <section class="panel">
+                <h2>📡 Sensors</h2>
+                <div class="switch-group">
+                    <label class="switch">
+                        <input type="checkbox" id="motionSensor">
+                        <span class="slider"></span>
+                        Motion Detected
+                    </label>
+                    <label class="switch">
+                        <input type="checkbox" id="lightSensor">
+                        <span class="slider"></span>
+                        Low Light
+                    </label>
+                    <label class="switch">
+                        <input type="checkbox" id="tempHigh">
+                        <span class="slider"></span>
+                        Temperature High
+                    </label>
+                    <label class="switch">
+                        <input type="checkbox" id="doorOpen">
+                        <span class="slider"></span>
+                        Door Open
+                    </label>
+                </div>
+            </section>
+
+            <section class="panel">
+                <h2>🕹️ Manual Override</h2>
+                <div class="switch-group">
+                    <label class="switch">
+                        <input type="checkbox" id="manualLight">
+                        <span class="slider"></span>
+                        Light ON
+                    </label>
+                    <label class="switch">
+                        <input type="checkbox" id="manualFan">
+                        <span class="slider"></span>
+                        Fan ON
+                    </label>
+                    <label class="switch">
+                        <input type="checkbox" id="manualAC">
+                        <span class="slider"></span>
+                        AC ON
+                    </label>
+                    <label class="switch">
+                        <input type="checkbox" id="manualAlarm">
+                        <span class="slider"></span>
+                        Alarm ON
+                    </label>
+                </div>
+            </section>
+
+            <section class="panel">
+                <h2>⚙️ System Modes</h2>
+                <div class="switch-group">
+                    <label class="switch">
+                        <input type="checkbox" id="securityMode">
+                        <span class="slider"></span>
+                        Security Armed
+                    </label>
+                    <label class="switch">
+                        <input type="checkbox" id="energySave">
+                        <span class="slider"></span>
+                        Energy Save
+                    </label>
+                </div>
+                <div class="sim-controls">
+                    <label>Clock Speed (ms):</label>
+                    <input type="range" id="clockSpeed" min="100" max="2000" value="500">
+                    <span id="speedValue">500ms</span>
+                </div>
+            </section>
+        </aside>
+
+        <!-- Main content -->
+        <main class="main-content">
+            <!-- House overview -->
+            <div class="house-view">
+                <div class="room living-room">
+                    <span class="room-icon">🛋️</span>
+                    <span>Living Room</span>
+                    <div class="indicator" id="livingLight"></div>
+                </div>
+                <div class="room bedroom">
+                    <span class="room-icon">🛏️</span>
+                    <span>Bedroom</span>
+                    <div class="indicator" id="bedFan"></div>
+                </div>
+                <div class="room kitchen">
+                    <span class="room-icon">🍳</span>
+                    <span>Kitchen</span>
+                    <div class="indicator" id="kitchenAC"></div>
+                </div>
+                <div class="room entrance">
+                    <span class="room-icon">🚪</span>
+                    <span>Entrance</span>
+                    <div class="indicator alarm" id="doorAlarm"></div>
+                </div>
+            </div>
+
+            <!-- Output status cards -->
+            <div class="status-grid">
+                <div class="status-card" id="lightCard">
+                    <div class="icon">💡</div>
+                    <div class="info">
+                        <h3>Light</h3>
+                        <span class="state" id="lightState">OFF</span>
+                    </div>
+                </div>
+                <div class="status-card" id="fanCard">
+                    <div class="icon">🌀</div>
+                    <div class="info">
+                        <h3>Fan</h3>
+                        <span class="state" id="fanState">OFF</span>
+                    </div>
+                </div>
+                <div class="status-card" id="acCard">
+                    <div class="icon">❄️</div>
+                    <div class="info">
+                        <h3>AC</h3>
+                        <span class="state" id="acState">OFF</span>
+                    </div>
+                </div>
+                <div class="status-card" id="alarmCard">
+                    <div class="icon">🔔</div>
+                    <div class="info">
+                        <h3>Alarm</h3>
+                        <span class="state" id="alarmState">OFF</span>
+                    </div>
+                </div>
+                <div class="status-card" id="saveCard">
+                    <div class="icon">⚡</div>
+                    <div class="info">
+                        <h3>Energy Save</h3>
+                        <span class="state" id="saveState">INACTIVE</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Real-time charts -->
+            <div class="charts-container">
+                <div class="chart-box">
+                    <h3>Motion & Light Activity</h3>
+                    <canvas id="motionChart"></canvas>
+                </div>
+                <div class="chart-box">
+                    <h3>Appliance States</h3>
+                    <canvas id="applianceChart"></canvas>
+                </div>
+            </div>
+
+            <!-- System log -->
+            <div class="log-panel">
+                <h3>📋 Event Log</h3>
+                <div id="logContainer" class="log-container">
+                    <p class="log-entry">System initialised – NORMAL mode</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
